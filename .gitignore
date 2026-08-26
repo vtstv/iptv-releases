@@ -1,0 +1,12 @@
+﻿# Release binaries & scripts
+*.exe
+*.apk
+*.zip
+*.tar.gz
+*.cjs
+*.js
+*.ps1
+release/
+dist/
+.idea/
+.vscode/
