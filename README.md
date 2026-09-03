@@ -21,6 +21,24 @@ Official public release repository for **IPTV Web Player** & **IPTV Remote**.
 
 ---
 
+## 📸 Screenshots
+
+### 🖥️ IPTV Player (Web & Desktop)
+*Obsidian glassmorphism interface, integrated live EPG TV guide, channel manager, and high-performance video engine.*
+
+<p align="center">
+  <img src="screenshots/player_desktop.png" alt="IPTV Player Desktop & Web Interface" width="100%">
+</p>
+
+### 📱 IPTV Remote (Android Companion)
+*Direct LAN control, smooth trackpad & D-Pad navigation, tactile haptics, and synchronized Now Playing EPG card.*
+
+<p align="center">
+  <img src="screenshots/remote_android.png" alt="IPTV Remote Android Companion" width="380">
+</p>
+
+---
+
 ## ✨ Features Overview
 
 ### 🖥️ IPTV Player (Web / Windows Desktop / Android)
