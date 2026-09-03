@@ -12,6 +12,10 @@ Official public release repository for **IPTV Web Player** & **IPTV Remote**.
 | Application | Platform | Format | Direct Download |
 | :--- | :--- | :--- | :--- |
 | **IPTV Player Desktop** | Windows x64 | `.exe` (Portable) | [📥 Download `iptv-player-latest.exe`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.exe) |
+| **IPTV Player Linux (CachyOS / Universal)** | Linux x64 | `.AppImage` (Portable) | [📥 Download `iptv-player-latest.AppImage`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.AppImage) |
+| **IPTV Player Linux (Ubuntu / Debian)** | Linux x64 | `.deb` (Installer) | [📥 Download `iptv-player-latest.deb`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.deb) |
+| **IPTV Player Linux (CachyOS / Arch)** | Linux x64 | `.pacman` (Package) | [📥 Download `iptv-player-latest.pacman`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.pacman) |
+| **IPTV Player Linux (Portable Tarball)** | Linux x64 | `.tar.gz` (Archive) | [📥 Download `iptv-player-latest.tar.gz`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.tar.gz) |
 | **IPTV Player Android** | Android 7.0+ | `.apk` (Signed) | [📥 Download `iptv-player-latest.apk`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.apk) |
 | **IPTV Remote Android** | Android 7.0+ | `.apk` (Signed) | [📥 Download `iptv-remote-latest.apk`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-remote-latest.apk) |
 
