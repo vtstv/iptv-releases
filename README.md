@@ -45,6 +45,7 @@ Official public release repository for **IPTV Web Player** & **IPTV Remote**.
 * **High-Performance HLS Core**: Low-latency HLS/M3U8 streaming engine with adaptive bitrate (ABR) and hardware acceleration.
 * **Smart EPG Guide**: Full-screen XMLTV timeline schedule with live progress and "Now Playing" cards.
 * **Multi-View Grid**: Watch up to 9 live streams simultaneously in 2x2 or 3x3 layout.
+* **Detailed Diagnostic Logging**: Full session telemetry recording (channel switches, buffer stalls, stream parameters, and errors) on Desktop and Mobile for seamless troubleshooting.
 * **Smart TV & Chromecast Casting**: Zero-configuration LAN discovery (SSDP / mDNS / UPnP) for Samsung Tizen, LG webOS, Sony Bravia, Fire TV, and Google Cast.
 * **Multi-Playlist Manager**: Fast M3U/M3U8 parser with group management, stream health verification, and favorites.
 
