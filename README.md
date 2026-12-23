@@ -1,63 +1,90 @@
-# 📺 IPTV Player & Remote Releases
+# IPTV Player & Remote Releases
 
-Official public release repository for **IPTV Web Player** & **IPTV Remote**.
+Official public release repository for **IPTV Player Native (Rust)**, **IPTV Web Player**, and **IPTV Remote**.
 
-🌐 **Web Player**: [https://iptv.murr.li/](https://iptv.murr.li/)  
-👨‍💻 **Developer**: [Murr (@vtstv)](https://github.com/vtstv)
+- **Showcase & Details:** [apps.murr.li/iptv-web-player](https://apps.murr.li/iptv-web-player)
+- **Web Player (Browser):** [iptv.murr.li](https://iptv.murr.li/)
+- **Developer:** [Murr (@vtstv)](https://github.com/vtstv)
 
 ---
 
-## 🚀 Downloads & Latest Versions
+## IPTV Player Native `v0.16.12` (Recommended — Rust + GPUI + libmpv)
+
+Fast, lightweight native desktop IPTV client written in **Rust** with **GPUI** and hardware-accelerated **libmpv** playback — zero Electron, Chromium, or WebView overhead, instant startup, and ~12–24 MB package footprint.
+
+<p align="center">
+  <img src="screenshots/player_native.jpg" alt="IPTV Player Native (Rust) Desktop Interface" width="100%">
+</p>
+
+### Native Downloads (`native-v0.16.12`)
+
+> See the [`native-v0.16.12` release notes](https://github.com/vtstv/iptv-releases/releases/tag/native-v0.16.12) and [`SHA256SUMS-0.16.12.txt`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/SHA256SUMS-0.16.12.txt).
+
+| Platform | Target | Package | Size | Direct Download |
+| :--- | :--- | :--- | :--- | :--- |
+| **Windows** | `x64` (Portable) | `.zip` | 24.0 MB | [`iptv-native-v0.16.12-win64.zip`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-win64.zip) |
+| **Windows** | `x64` (Updater / Binary) | `.exe` | 19.8 MB | [`iptv-native-v0.16.12-win64.exe`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-win64.exe) |
+| **Linux** | Ubuntu 24.04+ / Debian 13+ (`x86_64`) | `.tar.gz` | 12.2 MB | [`iptv-native-v0.16.12-linux-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-linux-x86_64.tar.gz) |
+| **Linux** | Ubuntu 24.04+ / Debian 13+ / ARM64 (`aarch64`) | `.tar.gz` | 10.8 MB | [`iptv-native-v0.16.12-linux-arm64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-linux-arm64.tar.gz) |
+| **Linux** | Arch Linux / CachyOS (`x86_64`) | `.tar.gz` | 12.2 MB | [`iptv-native-v0.16.12-linux-arch-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-linux-arch-x86_64.tar.gz) |
+
+#### Native Highlights
+
+- **Pure Native Performance:** Built in Rust with GPUI and `libmpv` (`d3d11va` / Vulkan / `gpu-next`), automatic HTTP/HLS reconnects, stall watchdog, and PNG frame capture.
+- **Playlists & Catalogs:** M3U/M3U8 files, HTTP(S) playlists, Xtream Codes, and integrated **IPTV.org** catalog (filter by country, language, or category with offline snapshot fallback).
+- **TV Guide & Multi-View:** XMLTV / XML.GZ programme guide with catch-up replay, configurable EPG time zones, 2×2 / 3×3 **Multi-View**, and borderless always-on-top **Mini Player**.
+- **Built-in Stream Scanner & Organizers:** Multi-worker stream health scanner, group manager, channel editor, favorites, watch history, RU/EN/DE localization, and light/dark/system themes.
+- **Casting & Phone Remote:** LAN casting (DLNA / Google Cast) and **IPTV Remote** QR pairing over local Wi-Fi, plus SHA-256-verified Windows self-updates.
+
+#### Quick Start
+
+- **Windows:** Extract `iptv-native-v0.16.12-win64.zip` into a writable folder (keep `libmpv-2.dll` next to `iptv-native.exe`) and launch `iptv-native.exe`.
+- **Linux (`x86_64` / `arm64` / Arch):** Install runtime packages (`libmpv2` / `mpv`, `libx11`, `libxcb`, `libxkbcommon`, `libssl3` / `openssl`, `zenity`, `vulkan-icd-loader`), extract the `.tar.gz`, and run `./iptv-native`.
+
+---
+
+## Web Player, Android TV & IPTV Remote (`v2.2.0` / `v1.2.6`)
+
+Prefer zero installation or watching on TV/Android? The **Web Player** runs directly in any modern browser at **[iptv.murr.li](https://iptv.murr.li/)**, while **IPTV Remote** turns your Android phone into a Wi-Fi remote control.
 
 | Application | Platform | Format | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **IPTV Player Desktop** | Windows x64 | `.exe` (Portable) | [📥 Download `iptv-player-latest.exe`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.exe) |
-| **IPTV Player Linux (CachyOS / Universal)** | Linux x64 | `.AppImage` (Portable) | [📥 Download `iptv-player-latest.AppImage`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.AppImage) |
-| **IPTV Player Linux (Ubuntu / Debian)** | Linux x64 | `.deb` (Installer) | [📥 Download `iptv-player-latest.deb`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.deb) |
-| **IPTV Player Linux (CachyOS / Arch)** | Linux x64 | `.pacman` (Package) | [📥 Download `iptv-player-latest.pacman`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.pacman) |
-| **IPTV Player Linux (Portable Tarball)** | Linux x64 | `.tar.gz` (Archive) | [📥 Download `iptv-player-latest.tar.gz`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.tar.gz) |
-| **IPTV Player Android** | Android 7.0+ | `.apk` (Signed) | [📥 Download `iptv-player-latest.apk`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.apk) |
-| **IPTV Remote Android** | Android 7.0+ | `.apk` (Signed) | [📥 Download `iptv-remote-latest.apk`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-remote-latest.apk) |
+| **IPTV Web Player** | Browser | Web App | [Open `iptv.murr.li`](https://iptv.murr.li/) |
+| **IPTV Remote** | Android 7.0+ | `.apk` (Signed) | [`iptv-remote-latest.apk`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-remote-latest.apk) |
+| **IPTV Player (Android)** | Android 7.0+ / Android TV | `.apk` (Signed) | [`iptv-player-latest.apk`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.apk) |
 
----
+<details>
+<summary>Legacy Electron Desktop Packages (v2.2.0) & Interface Screenshots</summary>
 
-## 📸 Screenshots
+For users specifically looking for the older Electron-based `v2.2.0` builds:
 
-### 🖥️ IPTV Player (Web & Desktop)
-*Obsidian glassmorphism interface, integrated live EPG TV guide, channel manager, and high-performance video engine.*
+| Platform | Format | Direct Download |
+| :--- | :--- | :--- |
+| Windows x64 | `.exe` (Portable) | [`iptv-player-latest.exe`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.exe) |
+| Linux (Universal) | `.AppImage` | [`iptv-player-latest.AppImage`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.AppImage) |
+| Linux (Ubuntu / Debian) | `.deb` | [`iptv-player-latest.deb`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.deb) |
+| Linux (Arch / CachyOS) | `.pacman` | [`iptv-player-latest.pacman`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.pacman) |
+| Linux (Portable) | `.tar.gz` | [`iptv-player-latest.tar.gz`](https://github.com/vtstv/iptv-releases/releases/latest/download/iptv-player-latest.tar.gz) |
+
+### IPTV Player (Web / Legacy Desktop)
 
 <p align="center">
-  <img src="screenshots/player_desktop.png" alt="IPTV Player Desktop & Web Interface" width="100%">
+  <img src="screenshots/player_desktop.png" alt="IPTV Web & Legacy Desktop Interface" width="100%">
 </p>
 
-### 📱 IPTV Remote (Android Companion)
-*Direct LAN control, smooth trackpad & D-Pad navigation, tactile haptics, and synchronized Now Playing EPG card.*
+### IPTV Remote (Android Companion)
+
+*Direct LAN control, trackpad & D-Pad navigation, tactile haptics, and synchronized Now Playing EPG card.*
 
 <p align="center">
   <img src="screenshots/remote_android.png" alt="IPTV Remote Android Companion" width="380">
 </p>
 
----
-
-## ✨ Features Overview
-
-### 🖥️ IPTV Player (Web / Windows Desktop / Android)
-* **High-Performance HLS Core**: Low-latency HLS/M3U8 streaming engine with adaptive bitrate (ABR) and hardware acceleration.
-* **Smart EPG Guide**: Full-screen XMLTV timeline schedule with live progress and "Now Playing" cards.
-* **Multi-View Grid**: Watch up to 9 live streams simultaneously in 2x2 or 3x3 layout.
-* **Detailed Diagnostic Logging**: Full session telemetry recording (channel switches, buffer stalls, stream parameters, and errors) on Desktop and Mobile for seamless troubleshooting.
-* **On-Screen Display (OSD) HUD**: Floating visual banner for channel switches (number, logo, title, live EPG), volume adjustment slider, and mute status with configurable positions, styles, and durations.
-* **Smart TV & Chromecast Casting**: Zero-configuration LAN discovery (SSDP / mDNS / UPnP) for Samsung Tizen, LG webOS, Sony Bravia, Fire TV, and Google Cast.
-* **Multi-Playlist Manager**: Fast M3U/M3U8 parser with group management, stream health verification, and favorites.
-
-### 📱 IPTV Remote (Android Companion)
-* **Zero-Latency LAN Control**: Direct WebSocket & MQTT peer-to-peer control without external servers.
-* **Desktop PC Power Control**: Direct power button to suspend (Sleep) or shut down the host desktop PC remotely.
-* **Fast Pairing**: 1-second pairing via 6-digit PIN code or QR code.
-* **Tactile Navigation**: Smooth D-Pad and Trackpad with haptic feedback.
-* **Synced EPG & Smart Search**: Real-time channel list, favorites toggle (❤️), and live keyboard input sent directly to TV.
+</details>
 
 ---
 
-## 🔄 Auto-Update Support
-All client applications automatically check this repository for latest releases and security patches.
+## Auto-Update Compatibility
+
+- **IPTV Player Native (Rust):** Self-updater queries non-draft, non-prerelease `native-v*` releases with SHA-256 verification.
+- **IPTV Web / Android / Legacy Clients:** Continue tracking [`releases/latest`](https://github.com/vtstv/iptv-releases/releases/latest) (`v2.2.0` / `v1.2.6`) untouched.
