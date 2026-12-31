@@ -108,7 +108,7 @@ env -u WAYLAND_DISPLAY ~/.local/opt/iptv-native/iptv-native
 
 Optional: install `vlc` (`sudo apt install -y vlc`) for "Open in VLC".
 
-> **Linux notes:** Profile data lives in `~/.local/share/murr-iptv-native/`. On Wayland desktops (KDE Plasma, GNOME), launch with `env -u WAYLAND_DISPLAY` (included in the `.desktop` entry above) so GPUI uses XWayland; otherwise `libmpv` opens a separate `No file - mpv` window. You can override the video output driver with `IPTV_VO=x11` or `IPTV_VO=gpu`. To uninstall, remove `~/.local/opt/iptv-native`, `~/.local/bin/iptv-native`, and `~/.local/share/applications/iptv-native.desktop`.
+> **Linux notes:** Profile data lives in `~/.local/share/murr-iptv-native/`. On Wayland desktops (KDE Plasma, GNOME), launch with `env -u WAYLAND_DISPLAY` (included in the `.desktop` entry above) so GPUI uses XWayland; otherwise `libmpv` opens a separate `No file - mpv` window. If `ufw` is active (default on CachyOS), allow Android Remote on your LAN subnet with `sudo ufw allow from 192.168.0.0/24 to any port 8098 proto tcp && sudo ufw allow from 192.168.0.0/24 to any port 8098 proto udp`. You can override the video output driver with `IPTV_VO=x11` or `IPTV_VO=gpu`. To uninstall, remove `~/.local/opt/iptv-native`, `~/.local/bin/iptv-native`, and `~/.local/share/applications/iptv-native.desktop`.
 
 ---
 
