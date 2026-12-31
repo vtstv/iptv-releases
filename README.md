@@ -24,9 +24,9 @@ Fast, lightweight native desktop IPTV client written in **Rust** with **GPUI** a
 | :--- | :--- | :--- | :--- |
 | **Windows** | `x64` (Portable) | `.zip` | [`iptv-native-latest-win64.zip`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-win64.zip) |
 | **Windows** | `x64` (Updater / Binary) | `.exe` | [`iptv-native-latest-win64.exe`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-win64.exe) |
-| **Linux** | Ubuntu 24.04+ / Debian 13+ (`x86_64`) | `.tar.gz` | [`iptv-native-latest-linux-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-x86_64.tar.gz) |
+| **Linux** | Ubuntu 24.04+ / Debian 13+ / CachyOS (OpenSSL 3, `x86_64`) | `.tar.gz` | [`iptv-native-latest-linux-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-x86_64.tar.gz) |
 | **Linux** | Ubuntu 24.04+ / Debian 13+ / ARM64 (`aarch64`) | `.tar.gz` | [`iptv-native-latest-linux-arm64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-arm64.tar.gz) |
-| **Linux** | Arch Linux / CachyOS (`x86_64`) | `.tar.gz` | [`iptv-native-latest-linux-arch-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-arch-x86_64.tar.gz) |
+| **Linux** | Arch Linux / CachyOS (OpenSSL 4, `x86_64`) | `.tar.gz` | [`iptv-native-latest-linux-arch-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-arch-x86_64.tar.gz) |
 
 #### Native Highlights
 
@@ -44,27 +44,33 @@ Extract `iptv-native-latest-win64.zip` into a writable folder (keep `libmpv-2.dl
 
 ##### CachyOS / Arch Linux (`x86_64`)
 
-Install dependencies, download and verify the Arch/CachyOS archive, and install into `~/.local/opt/iptv-native` (keeps automatic self-updates enabled):
+Install dependencies, auto-select the archive matching your OpenSSL version (`libssl.so.4` vs `libssl.so.3`), verify SHA-256, and install into `~/.local/opt/iptv-native` (keeps automatic self-updates enabled):
 
 ```bash
 sudo pacman -S --needed curl mpv libx11 libxcb libxkbcommon libxkbcommon-x11 \
   openssl fontconfig freetype2 vulkan-icd-loader zenity
 
 mkdir -p /tmp/iptv-install && cd /tmp/iptv-install
-curl -fsSLO https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-arch-x86_64.tar.gz
+if [ -e /usr/lib/libssl.so.4 ]; then
+  ARCH_ASSET="iptv-native-latest-linux-arch-x86_64.tar.gz"
+else
+  ARCH_ASSET="iptv-native-latest-linux-x86_64.tar.gz"
+fi
+echo "Selected: $ARCH_ASSET"
+curl -fsSLO "https://github.com/vtstv/iptv-releases/releases/download/native-latest/${ARCH_ASSET}"
 curl -fsSLO https://github.com/vtstv/iptv-releases/releases/download/native-latest/SHA256SUMS.txt
-grep 'iptv-native-latest-linux-arch-x86_64.tar.gz' SHA256SUMS.txt | sha256sum -c -
+grep "$ARCH_ASSET" SHA256SUMS.txt | sha256sum -c -
 
 mkdir -p "$HOME/.local/opt" "$HOME/.local/bin" "$HOME/.local/share/applications"
 rm -rf "$HOME/.local/opt/iptv-native"
-tar -xzf iptv-native-latest-linux-arch-x86_64.tar.gz -C "$HOME/.local/opt"
+tar -xzf "$ARCH_ASSET" -C "$HOME/.local/opt"
 ln -sf "$HOME/.local/opt/iptv-native/iptv-native" "$HOME/.local/bin/iptv-native"
-sed "s|^Exec=iptv-native$|Exec=$HOME/.local/opt/iptv-native/iptv-native|" \
+sed "s|^Exec=iptv-native$|Exec=env -u WAYLAND_DISPLAY $HOME/.local/opt/iptv-native/iptv-native|" \
   "$HOME/.local/opt/iptv-native/iptv-native.desktop" \
   > "$HOME/.local/share/applications/iptv-native.desktop"
 rm -rf /tmp/iptv-install
 
-~/.local/opt/iptv-native/iptv-native
+env -u WAYLAND_DISPLAY ~/.local/opt/iptv-native/iptv-native
 ```
 
 Optional: install `vlc` (`sudo pacman -S --needed vlc`) for "Open in VLC".
@@ -92,17 +98,17 @@ mkdir -p "$HOME/.local/opt" "$HOME/.local/bin" "$HOME/.local/share/applications"
 rm -rf "$HOME/.local/opt/iptv-native"
 tar -xzf "$ARCH_ASSET" -C "$HOME/.local/opt"
 ln -sf "$HOME/.local/opt/iptv-native/iptv-native" "$HOME/.local/bin/iptv-native"
-sed "s|^Exec=iptv-native$|Exec=$HOME/.local/opt/iptv-native/iptv-native|" \
+sed "s|^Exec=iptv-native$|Exec=env -u WAYLAND_DISPLAY $HOME/.local/opt/iptv-native/iptv-native|" \
   "$HOME/.local/opt/iptv-native/iptv-native.desktop" \
   > "$HOME/.local/share/applications/iptv-native.desktop"
 rm -rf /tmp/iptv-install
 
-~/.local/opt/iptv-native/iptv-native
+env -u WAYLAND_DISPLAY ~/.local/opt/iptv-native/iptv-native
 ```
 
 Optional: install `vlc` (`sudo apt install -y vlc`) for "Open in VLC".
 
-> **Linux notes:** Profile data lives in `~/.local/share/murr-iptv-native/`. Embedded video uses an X11 child window (on Wayland desktops, run via XWayland with `DISPLAY` set). You can override the video output driver with `IPTV_VO=x11` or `IPTV_VO=gpu`. To uninstall, remove `~/.local/opt/iptv-native`, `~/.local/bin/iptv-native`, and `~/.local/share/applications/iptv-native.desktop`.
+> **Linux notes:** Profile data lives in `~/.local/share/murr-iptv-native/`. On Wayland desktops (KDE Plasma, GNOME), launch with `env -u WAYLAND_DISPLAY` (included in the `.desktop` entry above) so GPUI uses XWayland; otherwise `libmpv` opens a separate `No file - mpv` window. You can override the video output driver with `IPTV_VO=x11` or `IPTV_VO=gpu`. To uninstall, remove `~/.local/opt/iptv-native`, `~/.local/bin/iptv-native`, and `~/.local/share/applications/iptv-native.desktop`.
 
 ---
 
