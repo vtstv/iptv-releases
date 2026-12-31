@@ -8,37 +8,37 @@ Official public release repository for **IPTV Player Native (Rust)**, **IPTV Web
 
 ---
 
-## IPTV Player Native `v0.16.12` (Recommended — Rust + GPUI + libmpv)
+## IPTV Player Native (Recommended: Rust + GPUI + libmpv)
 
-Fast, lightweight native desktop IPTV client written in **Rust** with **GPUI** and hardware-accelerated **libmpv** playback — zero Electron, Chromium, or WebView overhead, instant startup, and ~12–24 MB package footprint.
+Fast, lightweight native desktop IPTV client written in **Rust** with **GPUI** and hardware-accelerated **libmpv** playback (zero Electron, Chromium, or WebView overhead, ~11-24 MB package footprint).
 
 <p align="center">
   <img src="screenshots/player_native.jpg" alt="IPTV Player Native (Rust) Desktop Interface" width="100%">
 </p>
 
-### Native Downloads (`native-v0.16.12`)
+### Latest Native Downloads (`native-latest`)
 
-> See the [`native-v0.16.12` release notes](https://github.com/vtstv/iptv-releases/releases/tag/native-v0.16.12) and [`SHA256SUMS-0.16.12.txt`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/SHA256SUMS-0.16.12.txt).
+> Always points to the newest stable `native-v*` release. Browse versioned release notes on the [releases page](https://github.com/vtstv/iptv-releases/releases) and verify files with [`SHA256SUMS.txt`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/SHA256SUMS.txt).
 
-| Platform | Target | Package | Size | Direct Download |
-| :--- | :--- | :--- | :--- | :--- |
-| **Windows** | `x64` (Portable) | `.zip` | 24.0 MB | [`iptv-native-v0.16.12-win64.zip`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-win64.zip) |
-| **Windows** | `x64` (Updater / Binary) | `.exe` | 19.8 MB | [`iptv-native-v0.16.12-win64.exe`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-win64.exe) |
-| **Linux** | Ubuntu 24.04+ / Debian 13+ (`x86_64`) | `.tar.gz` | 12.2 MB | [`iptv-native-v0.16.12-linux-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-linux-x86_64.tar.gz) |
-| **Linux** | Ubuntu 24.04+ / Debian 13+ / ARM64 (`aarch64`) | `.tar.gz` | 10.8 MB | [`iptv-native-v0.16.12-linux-arm64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-linux-arm64.tar.gz) |
-| **Linux** | Arch Linux / CachyOS (`x86_64`) | `.tar.gz` | 12.2 MB | [`iptv-native-v0.16.12-linux-arch-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-v0.16.12/iptv-native-v0.16.12-linux-arch-x86_64.tar.gz) |
+| Platform | Target | Package | Permanent Download |
+| :--- | :--- | :--- | :--- |
+| **Windows** | `x64` (Portable) | `.zip` | [`iptv-native-latest-win64.zip`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-win64.zip) |
+| **Windows** | `x64` (Updater / Binary) | `.exe` | [`iptv-native-latest-win64.exe`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-win64.exe) |
+| **Linux** | Ubuntu 24.04+ / Debian 13+ (`x86_64`) | `.tar.gz` | [`iptv-native-latest-linux-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-x86_64.tar.gz) |
+| **Linux** | Ubuntu 24.04+ / Debian 13+ / ARM64 (`aarch64`) | `.tar.gz` | [`iptv-native-latest-linux-arm64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-arm64.tar.gz) |
+| **Linux** | Arch Linux / CachyOS (`x86_64`) | `.tar.gz` | [`iptv-native-latest-linux-arch-x86_64.tar.gz`](https://github.com/vtstv/iptv-releases/releases/download/native-latest/iptv-native-latest-linux-arch-x86_64.tar.gz) |
 
 #### Native Highlights
 
-- **Pure Native Performance:** Built in Rust with GPUI and `libmpv` (`d3d11va` / Vulkan / `gpu-next`), automatic HTTP/HLS reconnects, stall watchdog, and PNG frame capture.
+- **Native Playback:** Built in Rust with GPUI and `libmpv` (`d3d11va` / Vulkan / `gpu-next`, automatic `x11` fallback on systems without DRI3/GPU), automatic HTTP/HLS reconnects, stall watchdog, and PNG frame capture.
 - **Playlists & Catalogs:** M3U/M3U8 files, HTTP(S) playlists, Xtream Codes, and integrated **IPTV.org** catalog (filter by country, language, or category with offline snapshot fallback).
-- **TV Guide & Multi-View:** XMLTV / XML.GZ programme guide with catch-up replay, configurable EPG time zones, 2×2 / 3×3 **Multi-View**, and borderless always-on-top **Mini Player**.
+- **TV Guide & Multi-View:** XMLTV / XML.GZ programme guide with catch-up replay, configurable EPG time zones, scheduled **Night pause**, 2x2 / 3x3 **Multi-View**, and borderless always-on-top **Mini Player**.
 - **Built-in Stream Scanner & Organizers:** Multi-worker stream health scanner, group manager, channel editor, favorites, watch history, RU/EN/DE localization, and light/dark/system themes.
-- **Casting & Phone Remote:** LAN casting (DLNA / Google Cast) and **IPTV Remote** QR pairing over local Wi-Fi, plus SHA-256-verified Windows self-updates.
+- **Casting & Phone Remote:** LAN casting (DLNA / Google Cast) and **IPTV Remote** QR pairing over local Wi-Fi, plus SHA-256-verified self-updates (Windows `.exe`; portable Linux `.tar.gz` support arrives in the next release).
 
 #### Quick Start
 
-- **Windows:** Extract `iptv-native-v0.16.12-win64.zip` into a writable folder (keep `libmpv-2.dll` next to `iptv-native.exe`) and launch `iptv-native.exe`.
+- **Windows:** Extract `iptv-native-latest-win64.zip` into a writable folder (keep `libmpv-2.dll` next to `iptv-native.exe`) and launch `iptv-native.exe`.
 - **Linux (`x86_64` / `arm64` / Arch):** Install runtime packages (`libmpv2` / `mpv`, `libx11`, `libxcb`, `libxkbcommon`, `libssl3` / `openssl`, `zenity`, `vulkan-icd-loader`), extract the `.tar.gz`, and run `./iptv-native`.
 
 ---
